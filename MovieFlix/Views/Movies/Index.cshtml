@@ -1,0 +1,35 @@
+﻿@model List<MovieFlix.Models.Movie>
+
+@{
+    ViewData["Title"] = "MovieFlix";
+}
+
+<h1>MovieFlix</h1>
+
+<form method="get">
+    <input type="text"
+           name="searchTerm"
+           value="@ViewBag.SearchTerm"
+           placeholder="Search movies..." />
+
+    <button type="submit">
+        Search
+    </button>
+</form>
+
+<div class="movies-container">
+
+    @foreach (var movie in Model)
+    {
+        <div class="movie-card">
+
+            <img src="@movie.Poster" />
+
+            <h3>@movie.Title</h3>
+
+            <p>@movie.Year</p>
+
+        </div>
+    }
+
+</div>
